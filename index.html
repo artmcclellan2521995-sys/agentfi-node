@@ -428,5 +428,29 @@ function clearLogs() {
 addLog('L2_IPC', 'c-l2', 'AgentFi L2 State Channel Sequencer initialized. Zero-latency IPC lock active.');
 addLog('MODEL', 'c-model', 'Adaptive policy router online. Pending state pool: $1.912500 (High-watermark: $5.00).');
 </script>
+<!-- DeltaCheck Loop-Drain Firewall Inline Demo -->
+<div id="deltacheck-widget" style="max-width:960px;margin:16px auto;padding:12px 16px;border:1px solid #2d3748;border-radius:6px;background:rgba(15,23,42,0.85);font-family:monospace;font-size:12px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+    <span style="color:#94a3b8;">🛡️ <strong style="color:#e2e8f0;">DeltaCheck Guard</strong>: Pre-Settlement Loop-Drain Firewall</span>
+    <button type="button" onclick="simulateLoopGuard()" style="padding:5px 12px;background:#ef4444;color:#fff;border:none;border-radius:4px;cursor:pointer;font-family:monospace;font-size:11px;font-weight:bold;">
+      Simulate Loop Drain
+    </button>
+  </div>
+  <pre id="deltacheck-log" style="display:none;margin:10px 0 0;padding:10px;background:#090d16;color:#34d399;border-radius:4px;overflow-x:auto;white-space:pre-wrap;line-height:1.5;"></pre>
+</div>
+<script>
+function simulateLoopGuard() {
+  const el = document.getElementById('deltacheck-log');
+  const hash = 'sha256:9f86d081884c7d659a2feaa0c55ad015';
+  el.style.display = 'block';
+  el.style.color = '#fbbf24';
+  el.textContent = '[1] Agent Req #1 -> Intent ' + hash + ' | Status: 200 OK (0.002 USDC Settled on Base)\n[2] Agent Loop Retry #2 -> Duplicate Intent Detected...\n';
+  setTimeout(() => {
+    el.style.color = '#f87171';
+    el.textContent += '[BLOCKED] HTTP 409 Conflict | DeltaCheck Firewall prevented duplicate 0.002 USDC drain (0ms edge intercept).';
+  }, 450);
+}
+</script>
 </body>
 </html>
+
