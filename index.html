@@ -243,12 +243,14 @@
   <div>
     <div class="badge"><span class="dot"></span>AGENTFI L2 STATE CHANNEL &amp; M2M CLEARING ENGINE</div>
     <h1>Multi-Path AI Agent Micro-Clearing &amp; Finality Sequencer</h1>
-    <p class="subtitle">Sub-cent M2M streaming metering, LLM routing orchestration, and multi-rail finality settlement (Base L2 USDC / mBridge).</p>
+    <div style="font-family:monospace;font-size:12px;color:#94a3b8;margin-top:6px;">PROTOCOL SANDBOX // NON-CUSTODIAL HTTP 402 RELAY (NO USER DEPOSITS)</div>
+  <p class="subtitle">Local MCP Guard (DeltaCheck) &rarr; Stateless HTTP 402 Gateway &rarr; Base L2 USDC Settlement</p>
   </div>
   <div class="header-links">
-    <a href="https://github.com/artmcclellan2521995-sys" target="_blank">GitHub</a>
-    <a href="https://x.com/AldezJoanv" target="_blank">X (@AldezJoanv)</a>
-  </div>
+  <a href="javascript:void(0)" onclick="navigator.clipboard.writeText('curl -i https://agentfi-gatewaye.onrender.com/v1/extract');this.textContent='Copied cURL!';setTimeout(()=>this.textContent='Copy cURL Test',1800)" title="curl -i https://agentfi-gatewaye.onrender.com/v1/extract">Copy cURL Test</a>
+  <a href="https://github.com/artmcclellan2521995-sys/agentfi-node" target="_blank">GitHub (agentfi-node)</a>
+  <a href="https://github.com/coinbase/x402/pull/435" target="_blank">Coinbase x402 PR #435</a>
+</div>
 </header>
 <div class="console-grid">
   <div class="panel">
@@ -292,7 +294,7 @@
       <div class="field">
         <label>Distributed State Channel Pending Pool</label>
         <div class="pool-display">
-          <div class="pool-amount" id="poolDisplay">$1.912500</div>
+          <div class="pool-amount" id="poolDisplay">$1.912500</div><span style="color:#8b95a5;font-size:11px;font-family:monospace;margin-left:6px;">(Simulated Telemetry)</span>
           <div class="pool-meta">
             <div>HIGH-WATERMARK: $5.00</div>
             <div id="channelStatus" style="color: var(--amber);">ACCUMULATING</div>
@@ -312,11 +314,11 @@
         <label>Finality Settlement Rail</label>
         <select id="railSelect">
           <option value="Base L2 Mainnet (USDC Atomic Finality)">Base L2 Mainnet (USDC Atomic Finality)</option>
-          <option value="mBridge Multi-CBDC Rail (Zero-Gas FX Netting)">mBridge Multi-CBDC Rail (Zero-Gas FX Netting)</option>
+          <option value="Base L2 Offline Cryptographic Voucher (Zero-Gas)">Base L2 Offline Cryptographic Voucher (Zero-Gas)</option>
         </select>
       </div>
     </div>
-    <button class="btn-red" onclick="triggerFinality()">Trigger Sovereign Finality Settlement &rarr;</button>
+    <button class="btn-red" onclick="triggerFinality()">Trigger Atomic Base L2 Settlement &rarr;</button>
   </div>
 </div>
 <div class="sequencer-panel">
@@ -453,4 +455,6 @@ function simulateLoopGuard() {
 </script>
 </body>
 </html>
+
+
 
